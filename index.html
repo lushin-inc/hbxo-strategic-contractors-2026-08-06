@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hubexo Strategic Contractors — ZoomInfo Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stable:#21245C; --fresh:#00ADED; --energetic:#0045C2;
+  --passionate:#E34554; --fireball:#F05A28; --limitless:#FAB040;
+
+  --bg:#f3f4f9;
+  --surface:#ffffff;
+  --surface-2:#f8f9fd;
+  --text:#21245C;
+  --text-2:#5d6482;
+  --text-3:#8a91ad;
+  --border:#e4e7f1;
+  --border-2:#d7dbea;
+  --shadow:0 1px 2px rgba(33,36,92,.04), 0 8px 24px rgba(33,36,92,.06);
+  --shadow-lg:0 2px 4px rgba(33,36,92,.05), 0 18px 44px rgba(33,36,92,.12);
+  --nav-w:268px;
+  --nav-w-collapsed:66px;
+  --radius:16px;
+}
+html[data-theme="dark"]{
+  --bg:#0c0e22;
+  --surface:#171a3c;
+  --surface-2:#1e2149;
+  --text:#eef0f8;
+  --text-2:#a8aecd;
+  --text-3:#7e85a8;
+  --border:rgba(255,255,255,.09);
+  --border-2:rgba(255,255,255,.15);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.28);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.35), 0 20px 48px rgba(0,0,0,.42);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Poppins',Arial,sans-serif; font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px; line-height:1.6;
+}
+a{color:var(--energetic); text-decoration:none}
+html[data-theme="dark"] a{color:var(--fresh)}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+
+/* ---------- side nav ---------- */
+#nav{
+  position:fixed; top:0; left:0; bottom:0; width:var(--nav-w);
+  background:var(--surface); border-right:1px solid var(--border);
+  display:flex; flex-direction:column; z-index:60;
+  transition:width .22s ease, transform .22s ease;
+}
+body.nav-collapsed #nav{width:var(--nav-w-collapsed)}
+#navHead{padding:22px 20px 14px; min-height:70px; display:flex; align-items:flex-start; gap:10px}
+.wordmark{font-size:11px; font-weight:600; letter-spacing:.16em; color:var(--text-2); white-space:nowrap; line-height:1.5}
+body.nav-collapsed .navlbl{display:none}
+body.nav-collapsed #navHead{padding:22px 0 14px; justify-content:center}
+
+#navToggle{
+  position:absolute; top:20px; right:14px; width:30px; height:30px;
+  border:1px solid var(--border); background:var(--surface-2); color:var(--text-2);
+  border-radius:9px; cursor:pointer; display:grid; place-items:center; padding:0;
+}
+#navToggle:hover{border-color:var(--border-2); color:var(--text)}
+#navToggle svg{transition:transform .22s ease}
+body.nav-collapsed #navToggle{right:18px; top:20px}
+body.nav-collapsed #navToggle svg{transform:rotate(180deg)}
+
+#navList{list-style:none; margin:8px 0 0; padding:0 12px; overflow-y:auto; flex:1}
+#navList li{margin-bottom:3px}
+#navList a{
+  display:flex; align-items:center; gap:12px; padding:11px 12px;
+  border-radius:11px; color:var(--text-2); font-size:14px; font-weight:400;
+  white-space:nowrap; overflow:hidden;
+}
+#navList a:hover{background:var(--surface-2); color:var(--text); text-decoration:none}
+#navList a.active{background:var(--surface-2); color:var(--text); font-weight:500}
+.dot{width:9px; height:9px; border-radius:50%; flex:0 0 9px}
+#navList a.active .dot{box-shadow:0 0 0 4px rgba(0,173,237,.14)}
+body.nav-collapsed #navList a{justify-content:center; padding:12px 0}
+
+#navFoot{padding:14px 16px 20px; border-top:1px solid var(--border)}
+#themeBtn{
+  width:100%; display:flex; align-items:center; gap:10px; justify-content:flex-start;
+  padding:10px 12px; border-radius:11px; border:1px solid var(--border);
+  background:var(--surface-2); color:var(--text-2); font-size:13px; cursor:pointer;
+}
+#themeBtn:hover{color:var(--text); border-color:var(--border-2)}
+body.nav-collapsed #themeBtn{justify-content:center; padding:10px 0}
+
+/* ---------- mobile bar ---------- */
+#mbar{
+  display:none; position:sticky; top:0; z-index:70; background:var(--surface);
+  border-bottom:1px solid var(--border); padding:12px 16px;
+  align-items:center; gap:12px;
+}
+#mbar button{
+  width:36px; height:36px; border-radius:10px; border:1px solid var(--border);
+  background:var(--surface-2); color:var(--text-2); display:grid; place-items:center; cursor:pointer; padding:0;
+}
+#scrim{position:fixed; inset:0; background:rgba(10,12,30,.5); z-index:55; display:none}
+
+/* ---------- layout ---------- */
+main{margin-left:var(--nav-w); padding:38px 40px 100px; max-width:1180px; transition:margin-left .22s ease}
+body.nav-collapsed main{margin-left:var(--nav-w-collapsed)}
+
+#pageHead{margin-bottom:34px}
+#pageHead .eyebrow{font-size:12px; font-weight:500; letter-spacing:.14em; color:var(--text-3); text-transform:uppercase}
+#pageHead h1{font-size:27px; font-weight:500; margin:8px 0 0; color:var(--text); letter-spacing:-.01em}
+
+section{margin-bottom:30px; scroll-margin-top:24px}
+
+.shead{
+  display:flex; align-items:center; gap:18px; width:100%; text-align:left;
+  border:none; cursor:pointer; padding:24px 26px; border-radius:var(--radius);
+  color:#fff; box-shadow:var(--shadow);
+}
+.shead .st-wrap{flex:1; min-width:0}
+.shead .st-title{display:block; font-size:25px; font-weight:600; letter-spacing:-.01em; line-height:1.25}
+.chev{flex:0 0 26px; height:26px; transition:transform .2s ease; opacity:.85}
+section.closed .chev{transform:rotate(-90deg)}
+.sbody{padding-top:22px}
+section.closed .sbody{display:none}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow)}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+
+h3.blk{font-size:17px; font-weight:600; margin:34px 0 14px; color:var(--text)}
+h3.blk:first-child{margin-top:0}
+p.lead{color:var(--text-2); margin:0 0 14px}
+ul.tight{margin:0; padding-left:20px; color:var(--text-2)}
+ul.tight li{margin-bottom:7px}
+ul.tight li strong{color:var(--text); font-weight:500}
+ul.tight ul.tight{margin:8px 0 12px; padding-left:19px; list-style:none}
+ul.tight ul.tight li{margin-bottom:5px; position:relative}
+ul.tight ul.tight li::before{content:''; position:absolute; left:-14px; top:.68em; width:5px; height:1.5px; background:var(--text-3)}
+
+.quote{
+  border-left:3px solid var(--fresh); padding:2px 0 2px 16px; margin:14px 0;
+  color:var(--text); font-weight:300; font-size:15.5px; font-style:normal;
+}
+.chip{
+  display:inline-block; padding:2px 9px; border-radius:7px; font-size:13px; font-weight:500;
+  background:var(--surface-2); border:1px solid var(--border-2); color:var(--text);
+  font-family:'Poppins',Arial,sans-serif; white-space:nowrap;
+}
+
+/* ---------- video + chapters ---------- */
+#videoWrap{
+  position:relative; aspect-ratio:16/9; border-radius:var(--radius);
+  overflow:hidden; background:#000; box-shadow:var(--shadow-lg);
+}
+#videoWrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block}
+.chapters{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px}
+.chap{
+  display:flex; align-items:center; gap:14px; text-align:left; width:100%;
+  background:var(--surface); border:1px solid var(--border); border-radius:14px;
+  padding:15px 18px; cursor:pointer; color:var(--text); box-shadow:var(--shadow);
+}
+.chap:hover{border-color:var(--fresh); transform:translateY(-1px)}
+.chap.playing{border-color:var(--fresh); background:var(--surface-2); box-shadow:0 0 0 3px rgba(0,173,237,.16), var(--shadow)}
+.tstamp{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:5px;
+  background:var(--stable); color:#fff; font-size:12.5px; font-weight:500;
+  padding:6px 11px; border-radius:999px; font-variant-numeric:tabular-nums;
+}
+.chap.playing .tstamp{background:var(--fresh)}
+html[data-theme="dark"] .tstamp{background:var(--energetic)}
+html[data-theme="dark"] .chap.playing .tstamp{background:var(--fresh); color:#0c0e22}
+.chap .ctitle{font-size:14.5px; font-weight:400; line-height:1.4}
+
+/* ---------- person tiles ---------- */
+.people{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.ptile{
+  display:flex; flex-direction:column; justify-content:flex-end;
+  min-height:186px; padding:24px 24px 22px; border-radius:20px; color:#fff;
+  text-decoration:none; box-shadow:var(--shadow-lg);
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.ptile:hover{transform:translateY(-4px); text-decoration:none; color:#fff}
+.ptile .pkind{font-size:11.5px; font-weight:300; letter-spacing:.13em; text-transform:uppercase; opacity:.85}
+.ptile .pname{font-size:27px; font-weight:600; line-height:1.15; margin-top:8px; letter-spacing:-.015em}
+.ptile .parrow{margin-top:14px; font-size:13px; font-weight:400; opacity:.9; display:flex; align-items:center; gap:7px}
+
+/* ---------- steps ---------- */
+#prog{
+  position:sticky; top:0; z-index:20; background:var(--bg);
+  padding:10px 0 18px; margin-bottom:4px;
+}
+#progRow{display:flex; align-items:center; gap:14px; margin-bottom:9px}
+#progTxt{font-size:13px; color:var(--text-2); font-variant-numeric:tabular-nums}
+#progTrack{flex:1; height:7px; border-radius:999px; background:var(--border); overflow:hidden}
+#progFill{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--passionate),var(--fireball)); transition:width .25s ease}
+#resetBtn{border:1px solid var(--border); background:var(--surface); color:var(--text-3); font-size:12px; padding:6px 11px; border-radius:9px; cursor:pointer}
+#resetBtn:hover{color:var(--text); border-color:var(--border-2)}
+
+.step{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:12px; overflow:hidden}
+.step.done{opacity:.62}
+.stepTop{display:flex; align-items:flex-start; gap:15px; padding:18px 20px}
+.stepBox{
+  flex:0 0 26px; width:26px; height:26px; margin-top:1px; border-radius:8px;
+  border:2px solid var(--border-2); background:transparent; cursor:pointer;
+  display:grid; place-items:center; padding:0; color:transparent;
+}
+.step.done .stepBox{background:var(--fireball); border-color:var(--fireball); color:#fff}
+.stepMain{flex:1; min-width:0}
+.stepNum{font-size:11.5px; font-weight:600; letter-spacing:.11em; color:var(--fireball); text-transform:uppercase}
+.stepTitle{font-size:16.5px; font-weight:500; margin-top:2px; line-height:1.35; cursor:pointer}
+.step.done .stepTitle{text-decoration:line-through; text-decoration-thickness:1px}
+.stepJump{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; margin-top:2px;
+  background:var(--surface-2); border:1px solid var(--border-2); color:var(--text-2);
+  font-size:12px; font-weight:500; padding:6px 10px; border-radius:999px; cursor:pointer;
+  font-variant-numeric:tabular-nums;
+}
+.stepJump:hover{color:#fff; background:var(--fireball); border-color:var(--fireball)}
+.stepBody{padding:0 20px 20px 61px}
+.stepBody ul{margin:0; padding-left:19px; color:var(--text-2)}
+.stepBody ul li{margin-bottom:8px}
+.stepBody ul li strong{color:var(--text); font-weight:500}
+.stepBody .quote{margin:14px 0 4px}
+
+/* ---------- callout ---------- */
+.callout{border:1px solid var(--border-2); border-left:4px solid var(--limitless); border-radius:13px; background:var(--surface-2); margin:16px 0 4px; overflow:hidden}
+.callout > summary{
+  cursor:pointer; padding:14px 18px; font-size:14.5px; font-weight:500; color:var(--text);
+  list-style:none; display:flex; align-items:center; gap:10px;
+}
+.callout > summary::-webkit-details-marker{display:none}
+.callout > summary::after{content:'›'; margin-left:auto; font-size:20px; color:var(--text-3); transform:rotate(90deg); transition:transform .18s ease}
+.callout[open] > summary::after{transform:rotate(270deg)}
+.calloutBody{padding:0 18px 16px; color:var(--text-2); font-size:14.5px}
+.calloutBody p{margin:0 0 10px}
+.calloutBody p:last-child{margin-bottom:0}
+
+/* ---------- animal cards ---------- */
+.animal{padding:22px; border-radius:var(--radius); color:#fff; box-shadow:var(--shadow-lg)}
+.animal .aname{font-size:19px; font-weight:600}
+.animal .asub{font-size:12px; font-weight:300; letter-spacing:.09em; text-transform:uppercase; opacity:.85; margin-top:2px}
+.animal p{font-size:14px; font-weight:300; margin:13px 0 0; line-height:1.55; opacity:.97}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .grid3,.people{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  #mbar{display:flex}
+  #nav{transform:translateX(-100%); width:var(--nav-w)}
+  body.nav-open #nav{transform:translateX(0)}
+  body.nav-open #scrim{display:block}
+  main,body.nav-collapsed main{margin-left:0; padding:24px 18px 80px}
+  .chapters,.grid2,.grid3,.people{grid-template-columns:1fr}
+  .shead{padding:20px}
+  .shead .st-title{font-size:21px}
+  .stepBody{padding-left:20px}
+  #pageHead h1{font-size:23px}
+  #prog{position:static}
+}
+</style>
+</head>
+<body>
+
+<div id="scrim"></div>
+
+<div id="mbar">
+  <button id="mOpen" aria-label="Open menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <span class="wordmark">LUSHIN</span>
+</div>
+
+<nav id="nav">
+  <div id="navHead">
+    <span class="wordmark navlbl">LUSHIN</span>
+  </div>
+  <button id="navToggle" aria-label="Collapse menu">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <ul id="navList"></ul>
+  <div id="navFoot">
+    <button id="themeBtn">
+      <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      <span class="navlbl" id="themeTxt">Dark</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <header id="pageHead">
+    <div class="eyebrow">ZoomInfo session</div>
+    <h1>Hubexo Strategic Contractors</h1>
+  </header>
+  <div id="sections"></div>
+</main>
+<script>
+/* ============================================================
+   EDITING THIS PAGE
+   Everything on the page comes from the arrays below.
+   - Add a chapter:   add one line to CHAPTERS
+   - Add a person:    add one line to PEOPLE
+   - Add a step:      add one block to STEPS
+   Timestamps are written "MM:SS" or "H:MM:SS" and click straight
+   into the video. Nothing else needs to change.
+   The recording is on YouTube. To point at a different video,
+   change YT_ID to the id in the share link — the part after
+   youtu.be/ — and nothing else needs to change.
+   ============================================================ */
+
+var YT_ID = '6si3XEFKCeY';
+
+/* ---- chapters: click to jump into the recording ---- */
+var CHAPTERS = [
+  ['0:00',    'Warm-up'],
+  ['2:38',    'Where hunting stands right now'],
+  ['4:07',    'Why the big general contractors are not buying'],
+  ['11:41',   'Shifting to smaller general contractors'],
+  ['13:08',   'Last month&rsquo;s numbers and where the deals came from'],
+  ['16:01',   'Two new SDRs and 11 meetings in their first month'],
+  ['19:08',   'What the team says is missing'],
+  ['21:46',   'Targeting on criteria instead of guessing'],
+  ['24:18',   'Your favorite past sale as the model for your list'],
+  ['27:31',   'Where your cheat sheet lives'],
+  ['33:16',   'ZoomInfo walkthrough starts, and excluding companies you already own'],
+  ['38:41',   'States filter and saving a starter template'],
+  ['41:52',   'Employee count, then rabbits, deer and elephants'],
+  ['43:56',   'NAICS codes, bad-fit codes, staffing companies'],
+  ['48:46',   'Excluding industries, then exporting to HubSpot'],
+  ['53:48',   'Job titles, assistants, Likely to Engage, Intent'],
+  ['57:24',   'Scoops and company attributes'],
+  ['1:01:14', 'Mobile and direct phone, then tagging'],
+  ['1:03:01', 'Using the 30-second commercial while dialing']
+];
+
+/* ---- one tile per person: [name, url, gradient start, gradient end] ---- */
+var PEOPLE = [
+  ['Glen Jeris',        'https://lushin-inc.github.io/hbxo-zoominfo-30sc/sheets/glen-jeris.html',        '#21245C', '#00ADED'],
+  ['Jason Brandschain', 'https://lushin-inc.github.io/hbxo-zoominfo-30sc/sheets/jason-brandshain.html',  '#0045C2', '#00ADED'],
+  ['Jen Mack',          'https://lushin-inc.github.io/hbxo-zoominfo-30sc/sheets/jen-mack.html',          '#E34554', '#F05A28'],
+  ['Joshua Puvogel',    'https://lushin-inc.github.io/hbxo-zoominfo-30sc/sheets/joshua-puvogel.html',    '#F05A28', '#FAB040'],
+  ['Greg Madia',        'https://lushin-inc.github.io/hbxo-zoominfo-30sc/sheets/greg-madia.html',        '#000000', '#21245C'],
+  ['Michael Strickland','https://lushin-inc.github.io/hbxo-zoominfo-30sc/sheets/michael-strickland.html','#00ADED', '#21245C']
+];
+
+/* ---- the build, as it was done on screen ---- */
+var STEPS = [
+  { label:'Step 1', t:'37:22', title:'Put your cheat sheet next to ZoomInfo', body:
+    '<ul>'+
+    '<li>Drag your cheat sheet tab out of Chrome so it is its own window.</li>'+
+    '<li>Hover the green button in the top left, then click <span class="chip">Tile Window to Left of Screen</span>.</li>'+
+    '<li>Click ZoomInfo on the right side, then drag the gray divider left so it sits about 70/30.</li>'+
+    '<li>In ZoomInfo, click the <strong>two arrows pointing left</strong> at the top left to hide the navigation.</li>'+
+    '<li>Open Advanced Search on the <span class="chip">Companies</span> tab.</li>'+
+    '</ul>'+
+    '<div class="quote">When I say filters search box, it&rsquo;s the one up there underneath Clear all.</div>' },
+
+  { label:'Step 2', t:'38:41', title:'Location filter: your states, set to Company HQ', body:
+    '<ul>'+
+    '<li>Type <span class="chip">location</span> in the filters search box.</li>'+
+    '<li>Type in each of your states one at a time.</li>'+
+    '<li>To see them all, click the <span class="chip">Filters</span> button at the top left, then the blue <strong>9 more</strong> box.</li>'+
+    '<li>You only have to do this once.</li>'+
+    '</ul>' },
+
+  { label:'Step 3', t:'40:53', title:'Save and Subscribe as your states template', body:
+    '<ul>'+
+    '<li>Top right, click <span class="chip">Save and Subscribe</span>.</li>'+
+    '<li>Name it <strong>states template</strong>.</li>'+
+    '<li>Leave notifications off.</li>'+
+    '<li>From now on you open this and start here instead of typing states again.</li>'+
+    '</ul>'+
+    '<div class="quote">You can save other searches that are more specific for this one. Just have it as a place you start.</div>' },
+
+  { label:'Step 4', t:'41:52', title:'Employee count: 51 to 1,000', body:
+    '<ul>'+
+    '<li>Type <span class="chip">employee count</span> in the filters search box.</li>'+
+    '<li>Min <strong>51</strong>, max <strong>1,000</strong>, then click the right arrow.</li>'+
+    '<li>General contractors start being a fit at 51.</li>'+
+    '<li>Specialty subs and service providers only make sense at 1,001 and up. That is a separate list, not this one.</li>'+
+    '<li>Skip revenue. The data is not accurate.</li>'+
+    '</ul>'+
+    '<div class="quote">This is where you might push back on me. Like, is 51 to a thousand the right range?</div>' },
+
+  { label:'Step 5', t:'43:56', title:'NAICS codes, pasted in bulk', body:
+    '<ul>'+
+    '<li>Type <span class="chip">naics</span> in the filters search box.</li>'+
+    '<li>Under the code number box, click <span class="chip">add codes in bulk</span>, paste the codes off your own cheat sheet, click <strong>Apply</strong>.</li>'+
+    '<li>Use codes instead of typing &ldquo;construction&rdquo; &mdash; construction pulls in every kind of company.</li>'+
+    '<li>Click the <strong>Company Name</strong> column header to sort, then read the first page and look for companies that clearly are not general contractors.</li>'+
+    '</ul>'+
+    '<div class="quote">That code number box right there. Actually, below that, it says add codes in bulk. See that? This is a time saver. Just paste it there, click apply.</div>'+
+    '<details class="callout"><summary>&#128064; Fix your own code list while you are in here &mdash; this is the part that makes every future list better</summary>'+
+    '<div class="calloutBody">'+
+    '<p>On your cheat sheet, open the &#128064; dropdown that says what each code means and click the X on any code that is not pulling general contractors. On screen, the plumbing and electrical codes came back with companies like a plumbing outfit and two electrical contractors &mdash; those codes came out.</p>'+
+    '<p>Staffing companies are missing from every list right now. Skilled and unskilled construction labor staffing is a good fit for ConstructionWire, and there is no code for it on the sheets yet.</p>'+
+    '<p>If you find a code that should not be there, tell Dan and it gets fixed on your page.</p>'+
+    '</div></details>' },
+
+  { label:'Step 6', t:'48:46', title:'Exclude the industries that are not a fit', body:
+    '<ul>'+
+    '<li>Type <span class="chip">industry</span> in the filters search box.</li>'+
+    '<li>Type the industry into the top box, let it come up, do not click the name &mdash; click the <strong>&#128683; exclude button</strong> on the right.</li>'+
+    '<li>Excluded on screen: <strong>Civil Engineering</strong>, <strong>Real Estate</strong>, <strong>Software</strong>, <strong>Custom Software</strong>.</li>'+
+    '<li>Left in on purpose: <strong>Architecture / Engineering &amp; Design</strong>. Cutting it would also cut EPCs and design-builds.</li>'+
+    '</ul>'+
+    '<div class="quote">You see the little exclude button on the right? Click that. And now it&rsquo;ll exclude all those from now on.</div>'+
+    '<details class="callout"><summary>&#128064; How hard should you cut? Dan&rsquo;s rule of thumb</summary>'+
+    '<div class="calloutBody">'+
+    '<p><em>&ldquo;So that all comes down to how big your list turns out. If you had a million people on this list &mdash; yeah, I&rsquo;d cut it out. But if you have 399, I&rsquo;d probably leave it in.&rdquo;</em></p>'+
+    '<p>Big list, cut aggressively. Small list, leave the maybes in and let the phone sort it out.</p>'+
+    '</div></details>' },
+
+  { label:'Step 7', t:'35:29', title:'Exclude companies already owned in HubSpot', body:
+    '<ul>'+
+    '<li>Type <span class="chip">HubSpot</span> in the filters search box.</li>'+
+    '<li>Click <span class="chip">Company</span>, scroll down to <span class="chip">Company Owner</span>.</li>'+
+    '<li>Where it says <strong>all HubSpot companies</strong>, click the <strong>&#128683; exclude button</strong> on the right.</li>'+
+    '<li>Ownership lives at the company level, not the contact level &mdash; so this is the right place to check it.</li>'+
+    '<li>Uncheck that box and thousands of companies come back. That is how much work it is doing.</li>'+
+    '</ul>'+
+    '<div class="quote">So now no companies that are in HubSpot that are owned will show up.</div>' },
+
+  { label:'Step 8', t:'52:26', title:'Push the company list to HubSpot, then save the second template', body:
+    '<ul>'+
+    '<li><span class="chip">Select Companies</span> dropdown &rarr; <strong>Select All</strong> &rarr; the right arrow next to <strong>Export</strong> &rarr; <strong>HubSpot</strong>.</li>'+
+    '<li>Check what you are allowed to claim before you finalize a bulk export of your territory.</li>'+
+    '<li>Save the work first: <span class="chip">Save and Subscribe</span> again, notifications off.</li>'+
+    '<li>You now have two templates &mdash; one that starts with just your states, one that starts here.</li>'+
+    '</ul>' },
+
+  { label:'Step 9', t:'53:48', title:'Contacts tab: job titles in bulk', body:
+    '<ul>'+
+    '<li>Click the <span class="chip">Contacts</span> tab next to Companies.</li>'+
+    '<li>Type <span class="chip">job titles</span> in the filters search box.</li>'+
+    '<li>Copy the titles off your cheat sheet, click <span class="chip">add job titles in bulk</span>, paste and save.</li>'+
+    '<li>If a title on your sheet is wrong for your territory, change it there so it is right next time.</li>'+
+    '</ul>'+
+    '<div class="quote">The way they do their search filters is kind of silly. It doesn&rsquo;t matter which of those lines you click on. It&rsquo;s going to take you to the same spot.</div>' },
+
+  { label:'Step 10', t:'55:19', title:'Cut the assistants', body:
+    '<ul>'+
+    '<li>Stay in the job titles search, type <span class="chip">assistant</span>, exclude it as a category.</li>'+
+    '<li>Some lists it does nothing. Some lists it cuts a lot.</li>'+
+    '</ul>' },
+
+  { label:'Step 11', t:'55:55', title:'Likely to Engage, and Intent', body:
+    '<ul>'+
+    '<li>Type <span class="chip">likely</span> in the filters search box, then check <strong>mobile phone</strong> and <strong>direct phone</strong>.</li>'+
+    '<li>These are people ZoomInfo has seen actually answer the phone.</li>'+
+    '<li>If your list is already small, take the filter back off &mdash; do not cut a 160-person list down to 15.</li>'+
+    '<li>Intent: type <span class="chip">intent</span> &rarr; <strong>Topic Clusters</strong> &rarr; <strong>Search Individual Topics</strong>. Worth knowing it is there. Do not get lost in it.</li>'+
+    '</ul>'+
+    '<div class="quote">So these 15 people have been shown to answer the phone, and I found that to be incredibly accurate when I&rsquo;m calling.</div>' },
+
+  { label:'Step 12', t:'57:24', title:'Scoops and company attributes as call triggers', body:
+    '<ul>'+
+    '<li>Type <span class="chip">scoops</span> &rarr; <span class="chip">more scoops filters</span> &rarr; <strong>Scoop Types</strong> &rarr; type <span class="chip">expansion</span>.</li>'+
+    '<li>Open a company record (hold Command and click on a Mac) and go to the <span class="chip">Scoops</span> tab &rarr; <strong>Read all</strong>. Every scoop links back to a real article.</li>'+
+    '<li>Attributes: type <span class="chip">attributes</span> &rarr; <strong>Company Attributes</strong> &rarr; <strong>Explore</strong> &rarr; <strong>Job Function</strong> &rarr; search <span class="chip">sales</span> &rarr; <strong>Number of Sales Employees</strong>. Number of locations is in there too.</li>'+
+    '<li>Moving offices, opening offices, an acquisition, a hiring surge &mdash; if you can name the signal, it is probably a Scoops filter.</li>'+
+    '</ul>'+
+    '<div class="quote">This is basically just like a Google alert. It&rsquo;s pulling stuff in that&rsquo;s news for this company online.</div>'+
+    '<div class="quote">In my world, it&rsquo;s if they have five or more sales job openings out on the Internet, that&rsquo;s a good filter for me.</div>'+
+    '<p class="lead" style="margin-top:14px">What counts as a signal for Hubexo is still open. That one is yours to decide.</p>' },
+
+  { label:'Before you dial', t:'1:01:14', title:'Require mobile phone and direct phone', body:
+    '<ul>'+
+    '<li>On the Contacts tab, type <span class="chip">contact info</span> in the filters search box.</li>'+
+    '<li>Check <strong>Mobile Phone</strong> and <strong>Direct Phone</strong>.</li>'+
+    '<li>This is the one that decides whether the whole list was worth building.</li>'+
+    '</ul>'+
+    '<div class="quote">If you spend a bunch of time and build up a really good list of companies and people, but then you&rsquo;re calling 1-800 numbers and going to a voicemail, that doesn&rsquo;t work anymore, it&rsquo;s an absolute waste of your time. So you gotta have cell phone numbers, period.</div>' },
+
+  { label:'Before you dial', t:'1:01:54', title:'Tag the contacts so you can find them again', body:
+    '<ul>'+
+    '<li><span class="chip">Select Contacts</span> &rarr; <strong>Select All</strong> &rarr; <span class="chip">Tag</span> &rarr; type something like <strong>good fit contacts</strong> &rarr; <strong>Quick tag</strong>.</li>'+
+    '<li>Nobody else sees your tags. They are yours.</li>'+
+    '<li>The tag is static. Only the contacts on the list right now get it &mdash; new matches later will not be tagged automatically.</li>'+
+    '<li>From then on you can search by tag and pull the list straight back up.</li>'+
+    '</ul>' },
+
+  { label:'Before you dial', t:'1:03:01', title:'Open the 30-second commercial and start dialing', body:
+    '<ul>'+
+    '<li>On your cheat sheet, click <span class="chip">30-Second Commercial</span>.</li>'+
+    '<li>Look at the job title you are about to call and click that one.</li>'+
+    '<li>Read it off the page until you do not need it.</li>'+
+    '</ul>'+
+    '<div class="quote">I&rsquo;m not a big script guy, but if you didn&rsquo;t feel like doing it, you could basically do this in your sleep. Just pull this thing up, start dialing, and look at what kind of job title you&rsquo;re targeting.</div>'+
+    '<div class="quote">You literally just read down this thing until you get the hang of it.</div>' }
+];
+
+/* ---- who to target ---- */
+var ANIMALS = [
+  ['Rabbits', 'Let them come to you', '#000000', '#21245C',
+   'Inbound. They show up on their own. Here is what it is, take it or leave it. You do not go hunting for these.'],
+  ['Deer', 'This is how you feed your family', '#F05A28', '#FAB040',
+   'They move fast. This is how you put food on the table, and it is where most of your hunting time should go.'],
+  ['Elephants', 'You eat these over time', '#21245C', '#00ADED',
+   'A thousand employees and up. Great deals, but they take longer to close and you cannot speed them up. Hunt deer while you wait on them.']
+];
+
+/* ---- section definitions: id, nav label, header title, gradient ---- */
+var SECTIONS = [
+  { id:'recording', nav:'Recording',        title:'The recording',                    a:'#21245C', b:'#00ADED', open:true  },
+  { id:'sheets',    nav:'Your cheat sheet', title:'Your cheat sheet',                 a:'#0045C2', b:'#00ADED', open:true  },
+  { id:'build',     nav:'Build your list',  title:'Build your list in ZoomInfo',      a:'#E34554', b:'#F05A28', open:true  },
+  { id:'targeting', nav:'Who to target',    title:'Who to target and why',            a:'#F05A28', b:'#FAB040', open:false }
+];
+
+/* ============================================================
+   below here is machinery
+   ============================================================ */
+
+function ls(k, v){
+  try{
+    if(arguments.length > 1){ localStorage.setItem(k, JSON.stringify(v)); return v; }
+    var r = localStorage.getItem(k);
+    return r === null ? null : JSON.parse(r);
+  }catch(e){ return null; }
+}
+function secs(ts){
+  var p = String(ts).split(':').map(Number);
+  return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p[0]*60 + p[1];
+}
+function grad(a,b){ return 'linear-gradient(135deg,'+a+','+b+')'; }
+function glow(a){ return '0 2px 6px rgba(33,36,92,.10), 0 16px 40px '+a+'40'; }
+
+var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+var TICK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+var PLAY = '<svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+var GOTO = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+
+/* ---------- build the section bodies ---------- */
+function bodyRecording(){
+  var h = '<div id="videoWrap"><div id="ytplayer"></div></div>';
+  h += '<div class="chapters">';
+  for(var i=0;i<CHAPTERS.length;i++){
+    h += '<button class="chap" data-t="'+CHAPTERS[i][0]+'">'+
+         '<span class="tstamp">'+PLAY+CHAPTERS[i][0]+'</span>'+
+         '<span class="ctitle">'+CHAPTERS[i][1]+'</span></button>';
+  }
+  return h + '</div>';
+}
+
+function bodySheets(){
+  var h = '<div class="people">';
+  for(var i=0;i<PEOPLE.length;i++){
+    var p = PEOPLE[i];
+    h += '<a class="ptile" href="'+p[1]+'" target="_blank" rel="noopener" '+
+         'style="background:'+grad(p[2],p[3])+'; box-shadow:'+glow(p[2])+'">'+
+         '<span class="pkind">ZoomInfo Cheat Sheet</span>'+
+         '<span class="pname">'+p[0]+'</span>'+
+         '<span class="parrow">Open your sheet '+GOTO+'</span></a>';
+  }
+  return h + '</div>';
+}
+
+function bodyBuild(){
+  var h = '<div id="prog"><div id="progRow">'+
+          '<span id="progTxt">0 of '+STEPS.length+' set up</span>'+
+          '<span id="progTrack"><span id="progFill"></span></span>'+
+          '<button id="resetBtn">Reset</button></div></div>';
+  for(var i=0;i<STEPS.length;i++){
+    var s = STEPS[i];
+    h += '<div class="step" data-i="'+i+'">'+
+           '<div class="stepTop">'+
+             '<button class="stepBox" aria-label="Mark done">'+TICK+'</button>'+
+             '<div class="stepMain">'+
+               '<div class="stepNum">'+s.label+'</div>'+
+               '<div class="stepTitle">'+s.title+'</div>'+
+             '</div>'+
+             '<button class="stepJump" data-t="'+s.t+'">'+PLAY+s.t+'</button>'+
+           '</div>'+
+           '<div class="stepBody">'+s.body+'</div>'+
+         '</div>';
+  }
+  return h;
+}
+
+function bodyTargeting(){
+  var h = '<h3 class="blk">Rabbits, deer and elephants</h3><div class="grid3">';
+  for(var i=0;i<ANIMALS.length;i++){
+    var a = ANIMALS[i];
+    h += '<div class="animal" style="background:'+grad(a[2],a[3])+'; box-shadow:'+glow(a[2])+'">'+
+         '<div class="aname">'+a[0]+'</div><div class="asub">'+a[1]+'</div><p>'+a[4]+'</p></div>';
+  }
+  h += '</div>';
+
+  h += '<h3 class="blk">Where the market is right now</h3><ul class="tight">'+
+       '<li><strong>The big general contractors are not the play right now:</strong><ul class="tight">'+
+         '<li>They are not hunting net new. One of them said it straight out on a call last week.</li>'+
+         '<li>They are short on estimators, project managers and superintendents.</li>'+
+         '<li>They already have something in place, and the switching cost is real.</li>'+
+       '</ul></li>'+
+       '<li><strong>Smaller general contractors, roughly $5M to $100M:</strong><ul class="tight">'+
+         '<li>Fewer layers between you and the person who decides.</li>'+
+         '<li>Less locked in, so there is something to displace.</li>'+
+       '</ul></li>'+
+       '<li><strong>Staffing companies belong on the list:</strong><ul class="tight">'+
+         '<li>Especially ones staffing skilled and unskilled construction labor.</li>'+
+         '<li>Good fit for ConstructionWire, and nobody has added the codes yet.</li>'+
+       '</ul></li>'+
+       '</ul>';
+
+  h += '<h3 class="blk">Build the list off your favorite past sale</h3>'+
+       '<p class="lead">Pick a company you were glad to sign. Search it in ZoomInfo, look at the criteria that make it up, then build a list that looks like it.</p>'+
+       '<div class="quote">One of my favorite clients sells modular homes. They are really good at generating leads and they have five salespeople who do not answer them &mdash; they just let them burn. So I go into ZoomInfo and pull all the modular home dealers in America, get the CEO cell phone numbers, and I already know the pain points because I work with them.</div>';
+
+  h += '<h3 class="blk">Your criteria in one place</h3><div class="grid2">'+
+       '<div class="card" style="padding:20px 22px"><div class="stepNum" style="color:var(--fresh)">Companies</div><ul class="tight" style="margin-top:10px">'+
+       '<li>HQ in your states</li><li>51 to 1,000 employees</li><li>NAICS codes off your own sheet, pasted in bulk</li>'+
+       '<li>No Civil Engineering, Real Estate, Software or Custom Software</li><li>Not already owned by someone in HubSpot</li>'+
+       '<li>Skip revenue &mdash; the data is not accurate</li></ul></div>'+
+       '<div class="card" style="padding:20px 22px"><div class="stepNum" style="color:var(--fresh)">Contacts</div><ul class="tight" style="margin-top:10px">'+
+       '<li>Job titles off your own sheet, pasted in bulk</li><li>No assistants</li>'+
+       '<li>Mobile phone or direct phone on the record &mdash; not negotiable</li>'+
+       '<li>Tagged, so you can pull the list back up</li></ul></div></div>';
+
+  h += '<h3 class="blk">What you are calling to ask</h3>'+
+       '<div class="quote">Do you have any of these problems?<br>Does it make sense to meet?<br><span style="opacity:.7">Not &mdash; do you want to buy from me or work with me.</span></div>'+
+       '<p class="lead" style="margin-top:16px">Roughly one in ten has the pain you are calling about. The other nine say no, and you work through them.</p>';
+  return h;
+}
+
+var BODIES = { recording:bodyRecording, sheets:bodySheets, build:bodyBuild, targeting:bodyTargeting };
+
+/* ---------- render ---------- */
+(function render(){
+  var openState = ls('hbxo_sc_open') || {};
+  var secHtml = '', navHtml = '';
+  for(var i=0;i<SECTIONS.length;i++){
+    var s = SECTIONS[i];
+    var isOpen = (s.id in openState) ? openState[s.id] : s.open;
+    navHtml += '<li><a href="#'+s.id+'" data-id="'+s.id+'">'+
+               '<span class="dot" style="background:'+grad(s.a,s.b)+'"></span>'+
+               '<span class="navlbl">'+s.nav+'</span></a></li>';
+    secHtml += '<section id="'+s.id+'" class="'+(isOpen?'':'closed')+'">'+
+                 '<button class="shead" style="background:'+grad(s.a,s.b)+'; box-shadow:'+glow(s.a)+'">'+
+                   '<span class="st-wrap"><span class="st-title">'+s.title+'</span></span>'+CHEV+
+                 '</button>'+
+                 '<div class="sbody">'+BODIES[s.id]()+'</div>'+
+               '</section>';
+  }
+  document.getElementById('navList').innerHTML = navHtml;
+  document.getElementById('sections').innerHTML = secHtml;
+})();
+
+var body = document.body;
+
+/* ---------- youtube player ---------- */
+var player = null, ytReady = false, pendingSeek = null;
+
+window.onYouTubeIframeAPIReady = function(){
+  player = new YT.Player('ytplayer', {
+    videoId: YT_ID,
+    width: '100%', height: '100%',
+    playerVars: { rel:0, modestbranding:1, playsinline:1 },
+    events: { onReady: function(){
+      ytReady = true;
+      if(pendingSeek !== null){ var s = pendingSeek; pendingSeek = null; seekTo(s); }
+    }}
+  });
+};
+(function loadYT(){
+  var t = document.createElement('script');
+  t.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(t);
+})();
+
+function seekTo(s){
+  if(!ytReady || !player || !player.seekTo){ pendingSeek = s; return; }
+  player.seekTo(s, true);
+  if(player.playVideo) player.playVideo();
+}
+
+/* ---------- theme ---------- */
+var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+var MOON = '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>';
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeIcon').innerHTML = (t === 'dark') ? SUN : MOON;
+  document.getElementById('themeTxt').textContent = (t === 'dark') ? 'Light' : 'Dark';
+  ls('hbxo_sc_theme', t);
+}
+setTheme(ls('hbxo_sc_theme') === 'dark' ? 'dark' : 'light');
+document.getElementById('themeBtn').onclick = function(){
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+};
+
+/* ---------- nav collapse ---------- */
+if(ls('hbxo_sc_nav') === true) body.classList.add('nav-collapsed');
+document.getElementById('navToggle').onclick = function(){
+  body.classList.toggle('nav-collapsed');
+  ls('hbxo_sc_nav', body.classList.contains('nav-collapsed'));
+};
+document.getElementById('mOpen').onclick = function(){ body.classList.add('nav-open'); };
+document.getElementById('scrim').onclick = function(){ body.classList.remove('nav-open'); };
+
+/* ---------- section collapse ---------- */
+function openSection(id){
+  var el = document.getElementById(id);
+  if(!el) return;
+  el.classList.remove('closed');
+  var st = ls('hbxo_sc_open') || {}; st[id] = true; ls('hbxo_sc_open', st);
+}
+document.addEventListener('click', function(e){
+  var head = e.target.closest ? e.target.closest('.shead') : null;
+  if(head){
+    var sec = head.parentNode;
+    sec.classList.toggle('closed');
+    var st = ls('hbxo_sc_open') || {};
+    st[sec.id] = !sec.classList.contains('closed');
+    ls('hbxo_sc_open', st);
+  }
+});
+
+/* ---------- video seeking ---------- */
+function jump(ts){
+  openSection('recording');
+  seekTo(secs(ts));
+  document.getElementById('videoWrap').scrollIntoView({behavior:'smooth', block:'center'});
+  body.classList.remove('nav-open');
+}
+document.addEventListener('click', function(e){
+  var t = e.target.closest ? e.target.closest('[data-t]') : null;
+  if(t){ e.preventDefault(); jump(t.getAttribute('data-t')); }
+});
+
+/* highlight the chapter that is playing — YouTube has no timeupdate event, so poll */
+var chapEls = [].slice.call(document.querySelectorAll('.chap'));
+var marks = chapEls.map(function(c){ return secs(c.getAttribute('data-t')); });
+setInterval(function(){
+  if(!ytReady || !player || !player.getCurrentTime) return;
+  var t = player.getCurrentTime();
+  if(typeof t !== 'number') return;
+  var cur = -1;
+  for(var i=0;i<marks.length;i++){ if(t + 0.4 >= marks[i]) cur = i; }
+  for(var j=0;j<chapEls.length;j++) chapEls[j].classList.toggle('playing', j === cur);
+}, 500);
+
+/* ---------- step checkboxes ---------- */
+var stepEls = [].slice.call(document.querySelectorAll('.step'));
+var stepState = ls('hbxo_sc_steps') || {};
+function paintProgress(){
+  var n = 0;
+  for(var i=0;i<stepEls.length;i++) if(stepState[i]) n++;
+  document.getElementById('progFill').style.width = (n / stepEls.length * 100) + '%';
+  document.getElementById('progTxt').textContent = n + ' of ' + stepEls.length + ' set up';
+}
+function paintSteps(){
+  for(var i=0;i<stepEls.length;i++) stepEls[i].classList.toggle('done', !!stepState[i]);
+  paintProgress();
+}
+stepEls.forEach(function(el){
+  var i = el.getAttribute('data-i');
+  function flip(){ stepState[i] = !stepState[i]; ls('hbxo_sc_steps', stepState); paintSteps(); }
+  el.querySelector('.stepBox').onclick = flip;
+  el.querySelector('.stepTitle').onclick = flip;
+});
+paintSteps();
+document.getElementById('resetBtn').onclick = function(){
+  stepState = {}; ls('hbxo_sc_steps', stepState); paintSteps();
+};
+
+/* ---------- scroll spy + hash ---------- */
+var navLinks = [].slice.call(document.querySelectorAll('#navList a'));
+function spy(){
+  var best = navLinks[0], bestTop = -1e9;
+  for(var i=0;i<SECTIONS.length;i++){
+    var el = document.getElementById(SECTIONS[i].id);
+    if(!el) continue;
+    var top = el.getBoundingClientRect().top - 90;
+    if(top <= 0 && top > bestTop){ bestTop = top; best = navLinks[i]; }
+  }
+  navLinks.forEach(function(a){ a.classList.toggle('active', a === best); });
+}
+window.addEventListener('scroll', spy, {passive:true});
+navLinks.forEach(function(a){
+  a.addEventListener('click', function(){
+    openSection(a.getAttribute('data-id'));
+    body.classList.remove('nav-open');
+  });
+});
+if(location.hash){
+  var id = location.hash.slice(1);
+  openSection(id);
+  var target = document.getElementById(id);
+  if(target) setTimeout(function(){ target.scrollIntoView(); }, 40);
+}
+spy();
+</script>
+</body>
+</html>
